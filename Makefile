@@ -1,28 +1,28 @@
 .PHONY: install dev build typecheck lint lint-fix test test-watch semgrep integration deploy
 
 install:
-	npm ci
+	bun install --frozen-lockfile
 
 dev:
-	npx wrangler dev
+	bun x wrangler dev
 
 build:
-	npx wrangler deploy --dry-run --outdir dist
+	bun x wrangler deploy --dry-run --outdir dist
 
 typecheck:
-	npx tsc --noEmit
+	bun check
 
 lint:
-	npx eslint . && npx prettier --check .
+	bun lint && bun fmt --check
 
 lint-fix:
-	npx eslint . --fix && npx prettier --write .
+	bun lint --fix && bun fmt
 
 test:
-	npx vitest run
+	bun x vitest run
 
 test-watch:
-	npx vitest
+	bun x vitest
 
 # Static analysis (Semgrep CE). Run before opening a PR. Pinned rule packs so
 # local and CI results match.
@@ -35,4 +35,4 @@ integration:
 	./scripts/integration.sh
 
 deploy:
-	npx wrangler deploy
+	bun x wrangler deploy

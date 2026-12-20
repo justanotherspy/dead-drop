@@ -18,7 +18,7 @@ browser form ──POST JSON──▶ ingest Worker ──enqueue──▶ Cloud
 ## Quick start
 
 ```bash
-npm ci
+bun install
 cp .dev.vars.example .dev.vars   # fill in SLACK_BOT_TOKEN / SLACK_CHANNEL_ID
 make dev                         # run locally (wrangler dev)
 make test                        # unit tests
@@ -34,4 +34,4 @@ the gated deploy workflow.
 - Cloudflare Queues (+ dead-letter queue) — durable decoupling
 - Cloudflare KV + a Durable Object — idempotency and rate-limit state
 - [`slack-edge`](https://www.npmjs.com/package/slack-edge) — `chat.postMessage`
-- Vitest (`@cloudflare/vitest-plugin`), ESLint, Prettier, Semgrep CE
+- Bun 1.5 (package manager, `bun check`, `bun lint`, `bun fmt`), Vitest (`@cloudflare/vitest-plugin`), Semgrep CE
