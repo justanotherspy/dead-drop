@@ -18,7 +18,7 @@ if [ ! -f .dev.vars ]; then
 fi
 
 echo "Starting wrangler dev on port ${PORT} (logs: ${LOG})..."
-npx wrangler dev --port "${PORT}" --persist-to "${PERSIST}" >"${LOG}" 2>&1 &
+bun x wrangler dev --port "${PORT}" --persist-to "${PERSIST}" >"${LOG}" 2>&1 &
 WRANGLER_PID=$!
 
 cleanup() {

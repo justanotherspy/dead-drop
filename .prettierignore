@@ -2,7 +2,7 @@ dist/
 .wrangler/
 coverage/
 node_modules/
-package-lock.json
+bun.lock
 
 # Managed by Renovate — don't reformat.
 renovate.json

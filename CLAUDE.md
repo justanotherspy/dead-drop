@@ -53,23 +53,30 @@ scripts/integration.sh local end-to-end smoke test
 | ------------------ | ----------------------------------------------------- |
 | `make dev`         | `wrangler dev` (local Workers + Queues via Miniflare) |
 | `make test`        | unit tests (Vitest, Workers pool)                     |
-| `make typecheck`   | `tsc --noEmit` (TypeScript 7, see below)              |
-| `make lint`        | ESLint + Prettier check                               |
+| `make typecheck`   | `bun check` (Bun's TypeScript 7 checker, see below)   |
+| `make lint`        | `bun lint` + `bun fmt --check`                        |
 | `make lint-fix`    | autofix lint + format                                 |
 | `make semgrep`     | Semgrep CE scan (run before opening a PR)             |
 | `make integration` | boot `wrangler dev` and drive the endpoint end-to-end |
 | `make build`       | `wrangler deploy --dry-run` (the PR build gate)       |
 | `make deploy`      | `wrangler deploy` (normally via the gated workflow)   |
 
-### TypeScript 6 and 7 side by side
+### Bun tooling, and why TypeScript 6 is still installed
 
-`tsc` is TypeScript 7 (the native compiler), installed under the alias
-`@typescript/native` (`npm:typescript@…`). TypeScript 7.0 ships no JavaScript
-API, and typescript-eslint loads that API from the `typescript` package, so the
-`typescript` name is aliased to `@typescript/typescript6` (the TS 6 API, plus a
-`tsc6` binary). This is the setup the TypeScript 7.0 release notes recommend.
-Drop the alias (make `typescript` point at 7.x again) once typescript-eslint
-supports TypeScript 7.
+Bun 1.5 is the package manager (`bun.lock`) and runs the checks: `bun check`
+type checks against `tsconfig.json` (a port of the TypeScript 7 native
+compiler, so it reports the same errors as `tsc` 7), `bun lint` reads
+`eslint.config.js` and runs the typescript-eslint rules natively, and
+`bun fmt` formats using `.prettierrc.json` / `.prettierignore`. Tests stay on
+Vitest because they must run inside workerd (`src/do/global-counter.ts`
+imports `cloudflare:workers`), which `bun test` cannot provide.
+
+`eslint.config.js` still imports `typescript-eslint`, which loads the
+TypeScript JavaScript API from the `typescript` package. TypeScript 7 ships no
+JavaScript API, so `typescript` stays aliased to `@typescript/typescript6`
+(the TS 6 API; editors use it too). `eslint` stays installed because
+typescript-eslint needs it and the editor ESLint extension uses it. Drop the
+alias once typescript-eslint supports TypeScript 7.
 
 ### Before opening a PR
 
